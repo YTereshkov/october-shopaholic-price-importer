@@ -1,0 +1,3 @@
+1.0.1:
+    - Add supplier stock field to Shopaholic offers.
+    - add_supplier_stock_raw_to_offers.php
