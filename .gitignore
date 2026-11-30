@@ -1,0 +1,23 @@
+/.codex-worklog.local.md
+/.agents/
+/.codex/
+/.aws/
+
+.env
+.env.*
+!.env.example
+auth.json
+*.pem
+*.key
+
+/vendor/
+/storage/logs/
+/storage/framework/
+/storage/cms/
+
+/data/mysql/
+/data/import/
+Наличие на складе*.xlsx
+*.zip
+*.sql
+*.sql.gz
