@@ -12,6 +12,14 @@ class Plugin extends PluginBase
         $this->registerConsoleCommand('catalog:import', ImportPrices::class);
     }
 
+    public function registerSchedule($schedule): void
+    {
+        $schedule->command('catalog:import', ['/var/www/import/supplier.xlsx'])
+            ->dailyAt('03:00')
+            ->timezone('Europe/Moscow')
+            ->withoutOverlapping();
+    }
+
     public function pluginDetails()
     {
         return [

@@ -5,12 +5,22 @@ services:
     user: "${APP_UID:-1000}:${APP_GID:-1000}"
     volumes:
       - ./app:/var/www/html
+      - ./data/import:/var/www/import:ro
     environment:
       APP_URL: http://localhost:8080
       DB_HOST: db
       DB_DATABASE: ${DB_DATABASE}
       DB_USERNAME: ${DB_USERNAME}
       DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+
+  cron:
+    extends:
+      service: php
+    command: ["php", "artisan", "schedule:work", "--verbose"]
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
 
   web:
     image: nginx:1.30.8-alpine
